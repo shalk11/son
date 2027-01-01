@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой сон</title><meta name="robots" content="noindex"><meta name="theme-color" content="#191538"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" id="ic"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Unbounded:wght@500&display=swap" rel="stylesheet"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Мой сон">
+
+<style>
+
+:root{color-scheme:dark;--bg:#191538;--panel:#241e4d;--cell:#372f6b;--ink:#f4f1ff;--soft:#bdb4e6;--moon:#f6ebc1;--c0:#ff7468;--c1:#c47be0;--c2:#8795ff;--c3:#6fd6e8;--c4:#f6ebc1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1,h2,.big{font-family:Unbounded,Rubik,sans-serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:32px}h2{font-size:20px;margin-bottom:16px}
+p{margin:0}.soft{color:var(--soft);font-size:14px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:14px;background:var(--cell);padding:0 16px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+.b0{background:var(--c0)!important}.b1{background:var(--c1)!important}.b2{background:var(--c2)!important}.b3{background:var(--c3)!important}.b4{background:var(--c4)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.yr{display:flex;align-items:center;gap:6px}.yr button{width:44px;padding:0}
+#months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+.m p{font-size:14px;color:var(--soft);margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.g button{min-height:0;padding:0;aspect-ratio:1;border-radius:50%;background:var(--cell)}
+.g button:disabled{opacity:.45}.g .sel{outline:2px solid var(--ink);outline-offset:1px}
+#key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 28px;font-size:14px}
+#key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(min-width:800px){#months{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 20px}}
+</style>
+<header><h1>Мой сон</h1><div class="yr"><button id="py" aria-label="Предыдущий год">←</button><b id="y"></b><button id="ny" aria-label="Следующий год">→</button></div></header>
+<style>#now{margin-bottom:28px}#now .big{font-size:34px;margin:4px 0 16px}.go{display:flex;flex-wrap:wrap;gap:8px}#go{flex:2 1 140px;min-height:52px;background:var(--moon);color:#241e4d;font-weight:500}#wk{flex:1 1 130px}[hidden]{display:none!important}</style>
+<section id="now"><p class="soft" id="nl"></p><p class="big" id="nv"></p><div class="go"><button id="go"></button><button id="wk">Проснулся</button><button id="un">Отменить</button></div><p class="soft" id="ns" role="status" style="margin-top:10px"></p></section>
+<div id="months"></div><div id="key"></div>
+<style>
+.two{display:grid;gap:16px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+section{background:var(--panel);border-radius:24px;padding:20px}
+.day{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.day button{width:44px;padding:0;flex:none}.day h2{margin:0;text-align:center;font-size:18px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label,.lab{display:block;font-size:14px;color:var(--soft)}
+input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid #544a92;border-radius:14px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.w{grid-column:1/-1}.chips{display:flex;gap:6px;margin-top:6px}.chips button{flex:1;padding:0}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tot{display:flex;align-items:baseline;gap:10px;margin:18px 0 14px}.big{font-size:26px;white-space:nowrap}.tot{flex-wrap:wrap}
+.act{display:flex;gap:8px}#save{flex:1;background:var(--moon);color:#241e4d;font-weight:500}
+#st{margin-top:12px;min-height:21px}
+.r{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.r>span:last-child{text-align:right}.t{height:20px;border-radius:10px;background:var(--bg);position:relative;overflow:hidden}
+.t i{position:absolute;top:0;bottom:0;border-radius:10px}.t u{position:absolute;top:0;bottom:0;left:16.667%;width:2px;background:var(--ink);opacity:.5}
+.ax{position:relative;height:20px;margin:0 72px 18px 60px;font-size:13px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%)}
+.s{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.s .big{font-size:16px;margin-bottom:4px}.s p{font-size:13px;line-height:1.3}
+</style>
+<div class="two"><section>
+<div class="day"><button id="pd" aria-label="Предыдущий день">←</button><h2 id="dt"></h2><button id="nd" aria-label="Следующий день">→</button></div>
+<form id="fm"><div class="f">
+<label>Лёг спать<input type="time" id="bed" required></label><label>Проснулся<input type="time" id="wake" required></label>
+<div class="w"><span class="lab">Просыпался за ночь, раз</span><div class="chips" id="chips"></div></div>
+<label class="w">Досып после подъёма, минут<input type="number" id="nap" min="0" max="720" inputmode="numeric" placeholder="0"></label>
+<label class="w">Что давило или мешало спать<input type="text" id="note" maxlength="300"></label></div>
+<div class="tot"><span class="big" id="tot"></span><span class="soft" id="parts"></span></div>
+<div class="act"><button id="save">Сохранить</button><button type="button" id="del">Удалить</button></div></form>
+<p class="soft" id="st" role="status"></p>
+</section><section><h2>Последние 7 ночей</h2><div id="week"></div>
+<div class="ax"><span style="left:16.667%">23:00</span><span style="left:61.111%">7:00</span></div>
+<div class="s" id="stats"></div><button id="cp" style="width:100%;margin-top:20px">Скопировать все записи</button><textarea id="out" readonly hidden rows="6" aria-label="Все записи" style="width:100%;margin-top:10px;background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;font:inherit"></textarea><div class="act" style="margin-top:8px"><button id="ex" style="flex:1">Сохранить копию</button><button id="im" style="flex:1">Восстановить</button></div><input type="file" id="fi" accept=".json,application/json" hidden><p class="soft" id="cs" role="status" style="margin-top:10px"></p></section></div>
+</main><script>
+{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),o=(f,a,b,r)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};x.fillStyle='#191538';x.fillRect(0,0,180,180);o('#f6ebc1',90,90,51);o('#191538',116,72,46);document.getElementById('ic').href=c.toDataURL('image/png')}
+{
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const day=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date());
+const min=t=>{const[a,b]=String(t).split(':').map(Number);return a*60+b};
+const night=e=>(min(e.wake)-min(e.bed)+1440)%1440,total=e=>night(e)+(+e.nap||0);
+const hm=m=>{m=Math.round(m);return Math.floor(m/60)+' ч'+(m%60?' '+m%60+' м':'')};
+const bk=m=>m<360?0:m<420?1:m<480?2:m<540?3:4;
+const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],KN=['меньше 6 ч','6 ч','7 ч','8 ч','9 ч и больше'];
+const LS='my-sleep-v1',STALE=16*3600e3;
+const ok=(k,v)=>/^\d{4}-\d\d-\d\d$/.test(k)&&v&&/^\d\d:\d\d$/.test(v.bed)&&/^\d\d:\d\d$/.test(v.wake);
+const clean=(k,v)=>({date:k,bed:v.bed,wake:v.wake,wakes:Math.max(0,Math.min(99,+v.wakes||0)),nap:Math.max(0,Math.min(720,+v.nap||0)),note:String(v.note||'').slice(0,300)});
+let all={},act=null,undo=null,saved=0,sel=today(),year=new Date().getFullYear(),wk=0,dirty=false,last=today();
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(LS))||{};all={};for(const k in d.all||{})if(ok(k,d.all[k]))all[k]=clean(k,d.all[k]);act=d.act||null;undo=d.undo||null;saved=d.saved||0}catch(e){}};
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify({all,act,undo,saved}));return true}catch(e){return false}};
+const say=t=>$('st').textContent=t;
+
+function grid(){
+ $('y').textContent=year;$('ny').disabled=year>=new Date().getFullYear();
+ const t=today(),cnt=[0,0,0,0,0];
+ $('months').innerHTML=MN.map((n,m)=>{
+  let h='';const len=new Date(year,m+1,0).getDate(),off=(new Date(year,m,1).getDay()+6)%7;
+  for(let d=1;d<=len;d++){const k=year+'-'+p2(m+1)+'-'+p2(d),e=all[k],b=e?bk(total(e)):-1;if(e)cnt[b]++;
+   h+=`<button data-k="${k}" class="${e?'b'+b:''}${k===sel?' sel':''}" ${k>t?'disabled':''} ${d===1?`style="grid-column-start:${off+1}"`:''} aria-label="${d} ${n}${e?', '+hm(total(e)):''}"></button>`}
+  return`<div class="m"><p>${n}</p><div class="g">${h}</div></div>`}).join('');
+ $('key').innerHTML=KN.map((n,i)=>`<span><i class="b${i}"></i>${n}${cnt[i]?': '+cnt[i]:''}</span>`).join('');
+}
+function week(){
+ const ks=[6,5,4,3,2,1,0].map(n=>add(today(),-n)),es=ks.map(k=>all[k]).filter(Boolean);
+ $('week').innerHTML=ks.map(k=>{const e=all[k];let b='';
+  if(e){const s=(min(e.bed)-1200+1440)%1440,w=night(e);b=`<i class="b${bk(total(e))}" style="left:${s/10.8}%;width:${Math.max(0,Math.min(w,1080-s))/10.8}%"></i>`}
+  return`<div class="r"><span>${day(k).toLocaleDateString('ru',{weekday:'short',day:'numeric'})}</span><div class="t">${b}<u></u></div><span>${e?hm(total(e)):'нет'}</span></div>`}).join('');
+ const avg=f=>es.reduce((a,e)=>a+f(e),0)/es.length;
+ const bd=es.length?(Math.round(avg(e=>(min(e.bed)-720+1440)%1440))+720)%1440:0;
+ $('stats').innerHTML=[[es.length?hm(avg(total)):'–','сон в среднем'],[es.length?p2(Math.floor(bd/60))+':'+p2(bd%60):'–','средний отбой'],[es.length?avg(e=>+e.wakes||0).toFixed(1).replace('.',','):'–','пробуждений за ночь']].map(([a,b])=>`<div><div class="big">${a}</div><p class="soft">${b}</p></div>`).join('');
+}
+function chips(){$('chips').innerHTML=[0,1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===wk}">${n===5?'5+':n}</button>`).join('')}
+function sum(){
+ const b=$('bed').value,w=$('wake').value;if(!b||!w){$('tot').textContent='–';$('parts').textContent='';return}
+ const e={bed:b,wake:w,nap:$('nap').value};$('tot').textContent=hm(total(e));$('parts').textContent=+e.nap?'ночью '+hm(night(e))+', досып '+hm(+e.nap):'';
+}
+function head(){$('dt').textContent=(sel===today()?'Сегодня, ':'')+day(sel).toLocaleDateString('ru',{day:'numeric',month:'long'});$('nd').disabled=sel>=today();$('del').hidden=!all[sel]}
+function form(){const e=all[sel]||{};$('bed').value=e.bed||'23:00';$('wake').value=e.wake||'07:00';$('nap').value=e.nap||'';$('note').value=e.note||'';wk=+e.wakes||0;dirty=false;chips();sum();head()}
+const hh=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+const on=()=>act&&Date.now()-act.at<STALE?act:null;
+function now(){const a=on(),e=all[today()];
+ $('nl').textContent=a?'Сплю с':'Сон сегодня';$('nv').textContent=a?hh(a.at):e?hm(total(e)):'0 ч';
+ $('go').textContent=a?'Встал':'Лёг спать';$('wk').hidden=!a;if(a)$('wk').textContent='Проснулся: '+a.w;$('un').hidden=!undo}
+function back(){const n=Object.keys(all).length,d=Math.floor((Date.now()-saved)/864e5);$('cs').textContent=!n?'':!saved?'Копия ещё не сохранялась.':d<1?'Последняя копия сегодня.':'Последняя копия: '+d+' дн. назад.'}
+function draw(){now();grid();week();head();back();if(!dirty)form()}
+function pick(k){if(k>today())return;sel=k;year=+k.slice(0,4);grid();form();say('')}
+
+function put(v,msg){if(v)all[sel]=v;else delete all[sel];undo=null;const k=keep();dirty=false;draw();say(k?msg:'Память браузера недоступна, запись не сохранится.')}
+const snap=d=>{undo={act,d,e:all[d]||null}};
+$('go').onclick=()=>{load();const a=on(),t=Date.now(),d=today();snap(d);let m='';
+ if(!a)act={at:t,w:0};
+ else{act=null;const n=Math.round((t-a.at)/6e4),e=all[d];
+  if(n<1)m='Меньше минуты, не записал.';
+  else if(e){all[d]={...e,nap:Math.min(720,(+e.nap||0)+n),wakes:(+e.wakes||0)+a.w};m='Добавил как досып: '+hm(n)+'.'}
+  else{all[d]={date:d,bed:hh(a.at),wake:hh(t),wakes:a.w,nap:0,note:''};m='Записал.'}}
+ const k=keep();sel=d;year=+d.slice(0,4);dirty=false;draw();$('ns').textContent=k?m:'Память браузера недоступна, запись не сохранится.'};
+$('wk').onclick=()=>{load();const a=on();if(!a)return draw();snap(today());act={...a,w:a.w+1};keep();draw();$('ns').textContent=''};
+$('un').onclick=()=>{if(!undo)return;act=undo.act;if(undo.e)all[undo.d]=undo.e;else delete all[undo.d];undo=null;keep();dirty=false;draw();$('ns').textContent='Отменено.'};
+$('ex').onclick=async()=>{const f=new File([JSON.stringify({app:'my-sleep',all},null,1)],'son-'+today()+'.json',{type:'application/json'});
+ try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+  saved=Date.now();keep();back()}catch(e){$('cs').textContent='Копия не сохранена.'}};
+$('im').onclick=()=>$('fi').click();
+$('fi').onchange=async()=>{const f=$('fi').files[0];$('fi').value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!d||typeof d.all!=='object'||!d.all)throw 0;let n=0;for(const k in d.all)if(ok(k,d.all[k])&&!all[k]){all[k]=clean(k,d.all[k]);n++}
+  keep();draw();$('cs').textContent='Добавлено дней: '+n+'. Уже записанные дни не изменены.'}catch(e){$('cs').textContent='Это не файл копии трекера.'}};
+$('fm').addEventListener('submit',e=>{e.preventDefault();
+ const v={date:sel,bed:$('bed').value,wake:$('wake').value,wakes:wk,nap:Math.max(0,Math.min(720,+$('nap').value||0)),note:$('note').value.trim()};
+ if(!night(v)){say('Время отбоя и подъёма совпадает, проверьте его.');return}
+ put(v,'Сохранено.')});
+$('del').addEventListener('click',()=>{const k=sel,old=all[k];if(!old)return;put(null,'Запись удалена.');{
+ const b=document.createElement('button');b.textContent='Вернуть';b.style.marginLeft='10px';b.onclick=()=>{pick(k);put(old,'Запись возвращена.')};$('st').append(b)}});
+$('months').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){pick(k);$('dt').scrollIntoView({block:'center'})}});
+$('chips').addEventListener('click',e=>{if(e.target.dataset.n){wk=+e.target.dataset.n;dirty=true;chips()}});
+$('fm').addEventListener('input',()=>{dirty=true;sum()});
+$('pd').onclick=()=>pick(add(sel,-1));$('nd').onclick=()=>pick(add(sel,1));
+$('cp').onclick=async()=>{
+ const ks=Object.keys(all).sort();if(!ks.length){$('cs').textContent='Записей пока нет.';return}
+ const txt=ks.map(k=>{const e=all[k];return k.split('-').reverse().join('.')+': '+e.bed+'-'+e.wake+(+e.nap?', досып '+e.nap+' мин':'')+', пробуждений '+(+e.wakes||0)+', всего '+hm(total(e))+(e.note?', '+e.note:'')}).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('cs').textContent='Скопировано записей: '+ks.length+'. Вставьте в заметки.'}
+ catch(e){$('out').hidden=false;$('out').value=txt;$('out').select();$('cs').textContent='Выделите текст и скопируйте.'}};
+$('py').onclick=()=>{year--;grid()};$('ny').onclick=()=>{year++;grid()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;load();if(last!==today()){if(sel===last&&!dirty)sel=today();last=today();year=+sel.slice(0,4)}draw()});
+
+load();draw();navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
