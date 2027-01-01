@@ -45,6 +45,7 @@ section{background:linear-gradient(#1F1F1F,#1A1A1A 40%);box-shadow:inset 0 1px 0
 .f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label,.lab{display:block;font-size:14px;color:var(--soft)}
 input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid var(--mid);border-radius:999px;background:var(--bg);color:var(--ink);padding:0 18px;font-size:16px}
+.tb{display:flex;align-items:center;height:48px;margin-top:6px;border:1px solid var(--mid);border-radius:999px;background:var(--bg);overflow:hidden}.tb:focus-within{outline:3px solid var(--moon);outline-offset:2px}.tb input{-webkit-appearance:none;appearance:none;flex:1 1 0;width:100%;min-width:0;max-width:100%;height:46px;min-height:0;margin:0;padding:0;border:0;border-radius:0;outline:0;background:transparent;text-align:center}.tb input::-webkit-date-and-time-value{margin:0;text-align:center}.tb input::-webkit-calendar-picker-indicator{margin:0 12px 0 0}
 .w{grid-column:1/-1}.chips{display:flex;gap:6px;margin-top:6px}.chips button{flex:1;padding:0}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tot{display:flex;align-items:baseline;gap:10px;margin:18px 0 14px}.big{font-size:26px;white-space:nowrap}.tot{flex-wrap:wrap}
 .act{display:flex;gap:8px}#save{flex:1;background:var(--moon);color:#0B0B0B;font-weight:500}
@@ -58,7 +59,7 @@ input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid v
 <div class="two"><section>
 <div class="day"><button id="pd" aria-label="Предыдущий день">←</button><h2 id="dt"></h2><button id="nd" aria-label="Следующий день">→</button></div>
 <form id="fm"><div class="f">
-<label>Лёг спать<input type="time" id="bed" required></label><label>Проснулся<input type="time" id="wake" required></label>
+<label>Лёг спать<span class="tb"><input type="time" id="bed" required></span></label><label>Проснулся<span class="tb"><input type="time" id="wake" required></span></label>
 <div class="w"><span class="lab">Просыпался за ночь, раз</span><div class="chips" id="chips"></div></div>
 <label class="w">Досып после подъёма, минут<input type="number" id="nap" min="0" max="720" inputmode="numeric" placeholder="0"></label>
 <label class="w">Что давило или мешало спать<input type="text" id="note" maxlength="300"></label></div>
