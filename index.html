@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Мой сон</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0B0B0B"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" id="ic"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Unbounded:wght@500&display=swap" rel="stylesheet"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Мой сон">
+<title>Мой сон</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0B0B0B"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="luna.png"><link rel="apple-touch-icon" href="luna.png"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Unbounded:wght@500&display=swap" rel="stylesheet"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Мой сон">
 
 <style>
 
@@ -68,7 +68,6 @@ input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid v
 <p class="soft" id="st" role="status"></p>
 </section><section><h2>Копия записей</h2><button id="cp" style="width:100%">Скопировать все записи</button><textarea id="out" readonly hidden rows="6" aria-label="Все записи" style="width:100%;margin-top:10px;background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;font:inherit"></textarea><div class="act" style="margin-top:8px"><button id="ex" style="flex:1">Сохранить копию</button><button id="im" style="flex:1">Восстановить</button></div><input type="file" id="fi" accept=".json,application/json" hidden><p class="soft" id="cs" role="status" style="margin-top:10px"></p></section></div>
 </main><script>
-{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),o=(f,a,b,r)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};x.fillStyle='#0B0B0B';x.fillRect(0,0,180,180);o('#FFFFFF',90,90,51);o('#0B0B0B',116,72,46);document.getElementById('ic').href=c.toDataURL('image/png')}
 {
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
